@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etsy Listing SEO Checker – Optimize Titles, Tags & Descriptions</title>
+    <meta name="description" content="Free Etsy SEO checker: analyze your listing title, tags, and description for search ranking potential. Get instant feedback to improve Etsy search visibility.">
+    <meta name="keywords" content="etsy seo, listing optimizer, etsy tags, etsy title checker, etsy search ranking">
+    <link rel="canonical" href="https://example.com/etsy-seo-checker">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background: #f7f3f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            color: #2c2c2c;
+        }
+        .container {
+            max-width: 820px;
+            width: 100%;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 2rem 1.8rem;
+            margin: 1rem 0 2rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1e1e1e;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .subhead {
+            font-size: 1rem;
+            color: #5a5a5a;
+            margin-bottom: 1.8rem;
+            border-left: 4px solid #f1641e;
+            padding-left: 1rem;
+        }
+        .card {
+            background: #fcf9f7;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #e8e0da;
+        }
+        .card-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        label {
+            display: block;
+            font-weight: 500;
+            margin: 1rem 0 0.3rem;
+            font-size: 0.95rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #d6cec6;
+            border-radius: 14px;
+            font-size: 1rem;
+            background: white;
+            transition: 0.2s;
+            outline: none;
+        }
+        input:focus, textarea:focus {
+            border-color: #f1641e;
+            box-shadow: 0 0 0 3px rgba(241,100,30,0.15);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .char-counter {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #7a7a7a;
+            margin-top: 0.2rem;
+        }
+        .btn {
+            background: #f1641e;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1.2rem;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(241,100,30,0.2);
+        }
+        .btn:hover {
+            background: #d95414;
+            transform: scale(1.01);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+        .result-item {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            border: 1px solid #e8e0da;
+        }
+        .result-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #7a7a7a;
+            font-weight: 600;
+        }
+        .result-value {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-top: 0.2rem;
+        }
+        .result-value.good { color: #1e7e34; }
+        .result-value.warn { color: #b45b0a; }
+        .result-value.bad { color: #b33; }
+        .result-detail {
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            color: #3a3a3a;
+        }
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.8rem 0 0.2rem;
+        }
+        .tag-badge {
+            background: #e8e0da;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2c2c2c;
+        }
+        .tag-badge.used { background: #d4edda; color: #155724; }
+        .tag-badge.missed { background: #f8d7da; color: #721c24; }
+        .ad-placeholder {
+            background: #f3ede8;
+            border-radius: 16px;
+            padding: 1.2rem;
+            text-align: center;
+            color: #5a5a5a;
+            font-size: 0.9rem;
+            margin: 1.5rem 0;
+            border: 1px dashed #cbbfb6;
+        }
+        .affiliate-section {
+            background: #f3ede8;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+        .affiliate-section p {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .affiliate-link {
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #1e1e1e;
+            font-weight: 500;
+            border: 1px solid #cbbfb6;
+            transition: 0.2s;
+        }
+        .affiliate-link:hover {
+            background: #f1641e;
+            color: white;
+            border-color: #f1641e;
+        }
+        .privacy-note {
+            font-size: 0.75rem;
+            color: #7a7a7a;
+            text-align: center;
+            margin-top: 2rem;
+            border-top: 1px solid #e0d6ce;
+            padding-top: 1.2rem;
+        }
+        .footer-meta {
+            margin-top: 0.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #9a9a9a;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1.5rem 1rem; }
+            h1 { font-size: 1.6rem; }
+            .results-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Etsy Listing SEO Checker</h1>
+            <div class="subhead">Analyze your title, tags & description for Etsy search ranking potential. No sign-up, no data stored.</div>
+        </header>
+
+        <!-- Main tool card -->
+        <div class="card">
+            <div class="card-title">📋 Your Listing Details</div>
+            <label for="titleInput">Listing Title</label>
+            <input type="text" id="titleInput" placeholder="e.g. Personalized Wooden Cuff Bracelet for Her" maxlength="140" />
+            <div class="char-counter"><span id="titleCount">0</span> / 140 characters</div>
+
+            <label for="tagsInput">Tags (comma separated, max 13)</label>
+            <input type="text" id="tagsInput" placeholder="e.g. bracelet, wood jewelry, gift for her, boho" />
+            <div class="char-counter">Separate with commas</div>
+
+            <label for="descInput">Description (first 200 characters matter most)</label>
+            <textarea id="descInput" placeholder="Paste the beginning of your description..."></textarea>
+            <div class="char-counter"><span id="descCount">0</span> characters</div>
+
+            <button class="btn" id="analyzeBtn">✨ Analyze SEO</button>
+        </div>
+
+        <!-- Results area -->
+        <div id="resultsArea" style="display:none;">
+            <div class="card">
+                <div class="card-title">📊 SEO Score & Recommendations</div>
+                <div class="results-grid" id="scoreGrid">
+                    <div class="result-item"><div class="result-label">Overall Score</div><div class="result-value" id="overallScore">—</div><div class="result-detail" id="overallDetail"></div></div>
+                    <div class="result-item"><div class="result-label">Title Optimization</div><div class="result-value" id="titleScore">—</div><div class="result-detail" id="titleDetail"></div></div>
+                    <div class="result-item"><div class="result-label">Tag Coverage</div><div class="result-value" id="tagScore">—</div><div class="result-detail" id="tagDetail"></div></div>
+                    <div class="result-item"><div class="result-label">Description Keywords</div><div class="result-value" id="descScore">—</div><div class="result-detail" id="descDetail"></div></div>
+                </div>
+                <div style="margin-top:1rem;">
+                    <div style="font-weight:500; margin-bottom:0.3rem;">🧷 Tags found in title / description</div>
+                    <div id="tagMatchContainer" class="tag-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ad placeholder -->
+        <div class="ad-placeholder">
+            📢 <strong>Sponsored</strong> — Boost your Etsy shop with <a href="#" style="color:#f1641e; text-decoration:underline;">eRank Pro</a> (affiliate) — keyword research & competitor insights.
+        </div>
+
+        <!-- Affiliate / resource section -->
+        <div class="affiliate-section">
+            <p>🛠️ Tools & resources for Etsy sellers</p>
+            <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+                <a href="#" class="affiliate-link">📊 EtsyRank</a>
+                <a href="#" class="affiliate-link">🏷️ Marmalead</a>
+                <a href="#" class="affiliate-link">📈 Sale Samurai</a>
+            </div>
+        </div>
+
+        <!-- Privacy note -->
+        <div class="privacy-note">
+            ⚡ Events may be counted anonymously for product improvement. No personal data collected.
+        </div>
+        <div class="footer-meta">
+            Etsy Listing SEO Checker &bull; Free tool for sellers
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Simple event reporting
+            window.reportEvent = function(name, payload) {
+                if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+                    try {
+                        const body = JSON.stringify({ event: name, payload: payload, time: Date.now() });
+                        fetch(window.ORGANISM_METRICS_ENDPOINT, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: body,
+                            keepalive: true
+                        }).catch(() => {});
+                    } catch (e) {}
+                }
+            };
+
+            // DOM refs
+            const titleInput = document.getElementById('titleInput');
+            const tagsInput = document.getElementById('tagsInput');
+            const descInput = document.getElementById('descInput');
+            const titleCount = document.getElementById('titleCount');
+            const descCount = document.getElementById('descCount');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const resultsArea = document.getElementById('resultsArea');
+            const overallScore = document.getElementById('overallScore');
+            const overallDetail = document.getElementById('overallDetail');
+            const titleScore = document.getElementById('titleScore');
+            const titleDetail = document.getElementById('titleDetail');
+            const tagScore = document.getElementById('tagScore');
+            const tagDetail = document.getElementById('tagDetail');
+            const descScore = document.getElementById('descScore');
+            const descDetail = document.getElementById('descDetail');
+            const tagMatchContainer = document.getElementById('tagMatchContainer');
+
+            // Live counters
+            titleInput.addEventListener('input', function() {
+                titleCount.textContent = this.value.length;
+            });
+            descInput.addEventListener('input', function() {
+                descCount.textContent = this.value.length;
+            });
+            // initial
+            titleCount.textContent = titleInput.value.length;
+            descCount.textContent = descInput.value.length;
+
+            // Analysis logic
+            function analyzeSEO() {
+                const title = titleInput.value.trim();
+                const tagsRaw = tagsInput.value.trim();
+                const desc = descInput.value.trim();
+
+                // Parse tags
+                let tags = tagsRaw.split(',').map(t => t.trim().toLowerCase()).filter(t => t.length > 0);
+                // limit to 13
+                if (tags.length > 13) tags = tags.slice(0, 13);
+
+                const titleLower = title.toLowerCase();
+                const descLower = desc.toLowerCase();
+
+                // --- Title score (0-100) ---
+                let titleScoreVal = 0;
+                let titleMsg = '';
+                if (title.length === 0) {
+                    titleScoreVal = 0;
+                    titleMsg = 'Title is empty — add a descriptive title.';
+                } else if (title.length < 20) {
+                    titleScoreVal = 30;
+                    titleMsg = 'Too short (under 20 chars). Use more specific keywords.';
+                } else if (title.length > 130) {
+                    titleScoreVal = 60;
+                    titleMsg = 'Title is long but may be cut off in search. Keep under 130.';
+                } else {
+                    titleScoreVal = 85;
+                    titleMsg = 'Good length. Make sure first words are most important.';
+                }
+
+                // bonus: if title contains at least 3 tags
+                let matchedTagsInTitle = 0;
+                tags.forEach(tag => {
+                    if (titleLower.includes(tag)) matchedTagsInTitle++;
+                });
+                if (matchedTagsInTitle >= 3 && titleScoreVal < 100) {
+                    titleScoreVal = Math.min(100, titleScoreVal + 10);
+                    titleMsg += ' Great tag inclusion in title.';
+                } else if (matchedTagsInTitle === 0 && tags.length > 0) {
+                    titleScoreVal = Math.max(10, titleScoreVal - 10);
+                    titleMsg += ' Try to include some tags in your title.';
+                }
+
+                // --- Tag score (0-100) ---
+                let tagScoreVal = 0;
+                let tagMsg = '';
+                if (tags.length === 0) {
+                    tagScoreVal = 0;
+                    tagMsg = 'No tags provided. Add at least 3 tags.';
+                } else if (tags.length < 5) {
+                    tagScoreVal = 40;
+                    tagMsg = `Only ${tags.length} tags. Use all 13 for best reach.`;
+                } else if (tags.length <= 10) {
+                    tagScoreVal = 70;
+                    tagMsg = `Good (${tags.length} tags). Try to reach 13.`;
+                } else {
+                    tagScoreVal = 90;
+                    tagMsg = `Excellent (${tags.length} tags). Full coverage.`;
+                }
+
+                // bonus: tags in description
+                let matchedTagsInDesc = 0;
+                tags.forEach(tag => {
+                    if (descLower.includes(tag)) matchedTagsInDesc++;
+                });
+                if (matchedTagsInDesc >= 3 && tagScoreVal < 100) {
+                    tagScoreVal = Math.min(100, tagScoreVal + 5);
+                    tagMsg += ' Tags found in description.';
+                }
+
+                // --- Description score (0-100) ---
+                let descScoreVal = 0;
+                let descMsg = '';
+                if (desc.length === 0) {
+                    descScoreVal = 0;
+                    descMsg = 'Description is empty. Write at least 100 characters.';
+                } else if (desc.length < 100) {
+                    descScoreVal = 30;
+                    descMsg = 'Very short description. Add more details and keywords.';
+                } else if (desc.length < 300) {
+                    descScoreVal = 60;
+                    descMsg = 'Fair length. Expand to 300+ characters with relevant terms.';
+                } else {
+                    descScoreVal = 80;
+                    descMsg = 'Good length. Ensure important keywords appear early.';
+                }
+
+                // bonus: title keywords in description
+                const titleWords = titleLower.split(/\s+/).filter(w => w.length > 2);
+                let titleWordsInDesc = 0;
+                titleWords.forEach(word => {
+                    if (descLower.includes(word)) titleWordsInDesc++;
+                });
+                if (titleWordsInDesc > 2 && descScoreVal < 100) {
+                    descScoreVal = Math.min(100, descScoreVal + 8);
+                    descMsg += ' Title keywords found in description.';
+                }
+
+                // --- Overall score (weighted) ---
+                let overall = Math.round((titleScoreVal * 0.4) + (tagScoreVal * 0.35) + (descScoreVal * 0.25));
+                let overallMsg = '';
+                if (overall >= 80) overallMsg = '✅ Strong optimization. Minor tweaks may help.';
+                else if (overall >= 55) overallMsg = '⚠️ Decent, but improvements recommended.';
+                else overallMsg = '❌ Needs significant optimization. Follow suggestions.';
+
+                // Update UI
+                overallScore.textContent = overall + '/100';
+                overallScore.className = 'result-value ' + (overall >= 70 ? 'good' : overall >= 45 ? 'warn' : 'bad');
+                overallDetail.textContent = overallMsg;
+
+                titleScore.textContent = titleScoreVal + '/100';
+                titleScore.className = 'result-value ' + (titleScoreVal >= 70 ? 'good' : titleScoreVal >= 40 ? 'warn' : 'bad');
+                titleDetail.textContent = titleMsg;
+
+                tagScore.textContent = tagScoreVal + '/100';
+                tagScore.className = 'result-value ' + (tagScoreVal >= 70 ? 'good' : tagScoreVal >= 40 ? 'warn' : 'bad');
+                tagDetail.textContent = tagMsg;
+
+                descScore.textContent = descScoreVal + '/100';
+                descScore.className = 'result-value ' + (descScoreVal >= 70 ? 'good' : descScoreVal >= 40 ? 'warn' : 'bad');
+                descDetail.textContent = descMsg;
+
+                // Tag match visualization
+                tagMatchContainer.innerHTML = '';
+                if (tags.length === 0) {
+                    tagMatchContainer.innerHTML = '<span style="color:#7a7a7a;">Add tags to see matching analysis.</span>';
+                } else {
+                    tags.forEach(tag => {
+                        const inTitle = titleLower.includes(tag);
+                        const inDesc = descLower.includes(tag);
+                        let status = 'missed';
+                        let label = `❌ ${tag}`;
+                        if (inTitle && inDesc) {
+                            status = 'used';
+                            label = `✅ ${tag}`;
+                        } else if (inTitle) {
+                            status = 'used';
+                            label = `✅ ${tag}`;
+                        } else if (inDesc) {
+                            status = 'used';
+                            label = `✅ ${tag}`;
+                        } else {
+                            label = `⚠️ ${tag}`;
+                        }
+                        const badge = document.createElement('span');
+                        badge.className = `tag-badge ${status}`;
+                        badge.textContent = label;
+                        tagMatchContainer.appendChild(badge);
+                    });
+                }
+
+                resultsArea.style.display = 'block';
+
+                // Report event
+                reportEvent('seo_analysis', {
+                    titleLength: title.length,
+                    tagsCount: tags.length,
+                    descLength: desc.length,
+                    overallScore: overall
+                });
+            }
+
+            analyzeBtn.addEventListener('click', analyzeSEO);
+
+            // Allow Enter in title to trigger? Not needed, but we keep button.
+            // Also run on page load if user wants? No, only on click.
+
+            // Report page view
+            reportEvent('page_view', { tool: 'etsy_seo_checker' });
+        })();
+    </script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
